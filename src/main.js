@@ -411,6 +411,21 @@ export function activate(ctx) {
 	});
 	closeBtn.addEventListener("click", () => setOpen(false));
 
+	// Other local plugins (e.g. Notebook source links) can ask the reader to open a
+	// library file: window.dispatchEvent(new CustomEvent("learnharness:open-source",
+	// { detail: { rel: "Electrodynamics/ED-19.pdf", page: 3 } })). rel is relative to
+	// the notes folder; the backend still refuses anything outside it.
+	const onOpenSource = async (event) => {
+		const d = event.detail || {};
+		if (typeof d.rel !== "string" || !d.rel) return;
+		setOpen(true);
+		const name = d.rel.split("/").pop();
+		await openFile({ rel: d.rel, name, type: "file", kind: "other" });
+		const page = Number(d.page);
+		if (Number.isInteger(page) && page > 0) view.querySelector(`.nr-page[data-page="${page}"]`)?.scrollIntoView({ block: "start" });
+	};
+	window.addEventListener("learnharness:open-source", onOpenSource);
+
 	// ---------- host integration ----------
 	ctx.registerAction({
 		id: "toggle-notes",
@@ -448,6 +463,7 @@ export function activate(ctx) {
 		currentViewer?.dispose();
 		hostObserver.disconnect();
 		window.removeEventListener("resize", onWinResize);
+		window.removeEventListener("learnharness:open-source", onOpenSource);
 		clearTimeout(searchTimer);
 		panel.remove();
 		dockHost?.classList.remove("nr-docked-host");

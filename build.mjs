@@ -24,7 +24,7 @@ writeFileSync(join(dist, "manifest.json"), JSON.stringify({
 	apiVersion: 1,
 	id: "notes-reader",
 	name: "Notes Reader",
-	version: "0.1.0",
+	version: "0.2.0",
 	minAppVersion: "0.8.0",
 	description: "Browse and read your notes folder (PDF, Markdown, text, images) in a panel docked beside the session.",
 	author: "local",
