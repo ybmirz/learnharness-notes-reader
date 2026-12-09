@@ -17,3 +17,9 @@ make the panel overlap instead of dock.
 
 Rebuild after editing src/: `node build.mjs` (Node built-ins only; data/ is preserved), then
 restart LearnHarness. pdf.js 6.3.289 (Apache-2.0) is vendored in vendor/pdfjs.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+Third-party: bundles [PDF.js](https://github.com/mozilla/pdf.js) in `vendor/pdfjs/`, licensed under Apache-2.0 (see `vendor/pdfjs/LICENSE`).
